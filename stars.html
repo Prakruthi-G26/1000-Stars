@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Star Counter</title>
+        <style>
+            body{
+                font-family: Arial, sans-serif;
+                text-align: center;
+                background: #f5f7fb;
+            }
+            h1{
+                margin-top: 20px;
+            }
+            .counter{
+                font-size: 20px;
+                margin: 10px;
+            }
+            .jar{
+                
+                margin: 20px auto;
+                background: none;
+            }
+            .star{
+                position: absolute;
+                font-size: 18px;
+                color: black;
+                font-weight: 100px;
+                opacity: 0;
+                transform: scale(0);
+                animation: pop 0.3s ease forwards;
+            }
+            @keyframes pop {
+                to{
+                    opacity: 0;
+                    transform: scale(0);
+                }
+            }
+            button{
+                padding: 10px 15px;
+                margin: 10px;
+                font-size: 16px;
+                cursor: pointer;
+                border: none;
+                border-radius: 8px;
+                background:#4CAF50;
+                color: white;
+            }
+            button:hover{
+                background: #45a049;
+            }
+            .remove-btn{
+                background:#e74c3c;
+            }
+            .remove-btn:hover{
+                background: #c0392b;
+            }
+            .message{
+                margin-top: 10px;
+                font-weight: bold;
+                color: #555;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Star Counter</h1>
+        <div class="counter">Count = <span id="count">0</span></div>
+        <div class="jar" id="jar">
+            <img src="jar.png" alt="jar" class="jar-pic">
+        </div>
+        <button class="add-btn" onclick="addStars()">+5</button>
+        <button class="remove-btn" onclick="removeStars()">-10</button>
+        <div class="message" id="message"></div>
+
+        <script>
+            let count = 0;
+            const MAX = 1000;
+            const jar = document.getElementById("jar");
+            const countDisplay = document.getElementById("count");
+            const message = document.getElementById("message");
+
+            function updateDisplay(){
+                countDisplay.innerText = count;
+            }
+            function createStar(){
+                const star = document.createElement("span");
+                star.innerText = "*";
+                star.classList.add("star");
+
+                const x = Math.random()*220;
+                const y = Math.random()*270;
+
+                star.style.left = x + "px";
+                star.style.top = x + "px";
+
+                jar.appendChild(star);
+            }
+            function addStars(){
+                if(count >= MAX){
+                    message.innerText = "jar is full!";
+                    return;
+                }
+                message.innerText="";
+                let addCount = Math.min(5, MAX-count);
+                for(let i = 0; i < addCount; i++){
+                    createStar();
+                    count++;
+                }
+                updateDisplay();
+            }
+            function removeStars(){
+                message.innerText="";
+                let removeCount = Math.min(10, count);
+                for(let i=0;i<removeCount;i++){
+                    const star = jar.lastChild;
+                    if(star){
+                        star.classList.add("fade-out");
+                        setTimeout(()=>{
+                            star.remove();
+                        },300);
+                        count--;
+                    }
+                }
+                updateDisplay();
+            }
+        </script>
+    </body>
+</html>
